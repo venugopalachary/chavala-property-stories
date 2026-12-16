@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site content (projects, testimonials) lives in `src/lib/projects.ts` and contact details/WhatsApp helpers in `src/lib/site.ts`; pages read from there. Why: one place to update a number or project.
+- Every enquiry form uses `EnquiryForm` and the `submitEnquiry` server function, which stores the row in `enquiries` then calls `notifyOwner`. Why: no lead may depend on WhatsApp or email alone.
+- WhatsApp links are built with `whatsappLink()`; project pages prefill the project name. Why: consistent number and message.
+- Shared chrome (Header, Footer, FloatingActions, EnquiryProvider) is mounted in `src/routes/__root.tsx`. The site is dark-only; colours are tokens in `src/styles.css`.
+- Scroll animations use `Reveal`; nothing auto-advances on a timer.
