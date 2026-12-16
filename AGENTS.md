@@ -38,3 +38,6 @@ use the editor.
 - Two editions: `:root` holds the light tokens, `.dark` on `<html>` the black ones; `useEdition`/`EditionSwitch` flip the class and the head script in `__root.tsx` applies the saved choice before paint. Why: no flash and one source of truth.
 - Any section with text over a photo gets `on-dark` (dark tokens in both editions), plus `data-dark-top` when it is the first thing on the page so the floating header turns light over it. Why: text over photos must stay readable in the light edition.
 - Scroll animations use `Reveal`; nothing auto-advances on a timer.
+
+- Inner page breadcrumbs use `SiteBreadcrumbs` and derive labels from the active route and project content. Why: one consistent, non-empty navigation trail.
+- Primary action fills use the logo-aligned brand token; text links use contrast-adjusted primary tokens in each edition. Why: brand consistency without sacrificing readability.

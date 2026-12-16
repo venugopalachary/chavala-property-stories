@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { SiteBreadcrumbs } from "./SiteBreadcrumbs";
 
 export function PageHero({
   eyebrow,
@@ -34,6 +35,7 @@ export function PageHero({
         </>
       )}
       <div className="mx-auto max-w-[96rem] px-5 pb-12 pt-40 lg:px-10 lg:pb-16 lg:pt-56">
+        <SiteBreadcrumbs className="mb-8" />
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-5 max-w-5xl text-[3.4rem] leading-[0.94] sm:text-7xl lg:text-[7.5rem]">
           {title}

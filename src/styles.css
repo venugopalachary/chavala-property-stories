@@ -75,6 +75,7 @@
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-surface-deep: var(--surface-deep);
   --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
 }
@@ -93,11 +94,12 @@
   --card-foreground: oklch(0.2 0.012 50);
   --popover: oklch(0.987 0.007 85);
   --popover-foreground: oklch(0.2 0.012 50);
-  /* Bronze reads on paper where the black edition's sand would wash out. */
-  --primary: oklch(0.47 0.075 60);
-  --primary-foreground: oklch(0.975 0.01 85);
-  --primary-glow: oklch(0.58 0.08 65);
-  --brand: oklch(0.66 0.18 45);
+  /* A deeper logo-orange ink for readable links on the light surface. */
+  --primary: oklch(0.52 0.16 45);
+  --primary-foreground: oklch(0.16 0.025 260);
+  --primary-glow: oklch(0.74 0.16 45);
+  --brand: oklch(0.68 0.18 45);
+  --brand-foreground: oklch(0.16 0.025 260);
   --secondary: oklch(0.925 0.014 82);
   --secondary-foreground: oklch(0.2 0.012 50);
   --muted: oklch(0.935 0.013 82);
@@ -111,7 +113,7 @@
   --surface-deep: oklch(0.935 0.015 82);
   --border: oklch(0.2 0.012 50 / 14%);
   --input: oklch(0.2 0.012 50 / 30%);
-  --ring: oklch(0.47 0.075 60);
+  --ring: oklch(0.68 0.18 45);
   --chart-1: oklch(0.47 0.075 60);
   --chart-2: oklch(0.66 0.18 45);
   --chart-3: oklch(0.6 0.17 150);
@@ -145,11 +147,12 @@ html:has([data-dark-top]) header[data-at-top="true"] {
   --card-foreground: oklch(0.955 0.012 82);
   --popover: oklch(0.19 0.009 50);
   --popover-foreground: oklch(0.955 0.012 82);
-  /* Sand is the working accent; the logo's orange (--brand) is kept for the mark and small signals. */
-  --primary: oklch(0.79 0.052 68);
-  --primary-foreground: oklch(0.17 0.01 50);
-  --primary-glow: oklch(0.86 0.04 75);
-  --brand: oklch(0.7 0.17 45);
+  /* One logo-aligned orange for actions and brand details in both editions. */
+  --primary: oklch(0.72 0.16 45);
+  --primary-foreground: oklch(0.16 0.025 260);
+  --primary-glow: oklch(0.74 0.16 45);
+  --brand: oklch(0.68 0.18 45);
+  --brand-foreground: oklch(0.16 0.025 260);
   --secondary: oklch(0.23 0.01 50);
   --secondary-foreground: oklch(0.955 0.012 82);
   --muted: oklch(0.215 0.01 50);
@@ -163,7 +166,7 @@ html:has([data-dark-top]) header[data-at-top="true"] {
   --surface-deep: oklch(0.118 0.006 50);
   --border: oklch(0.955 0.012 82 / 12%);
   --input: oklch(0.955 0.012 82 / 24%);
-  --ring: oklch(0.79 0.052 68);
+  --ring: oklch(0.68 0.18 45);
   --chart-1: oklch(0.79 0.052 68);
   --chart-2: oklch(0.7 0.17 45);
   --chart-3: oklch(0.72 0.19 150);

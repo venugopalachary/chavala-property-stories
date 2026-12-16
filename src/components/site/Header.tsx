@@ -57,7 +57,7 @@ export function Header() {
     <header
       data-at-top={!scrolled}
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,transform,padding] duration-500",
+        "fixed inset-x-0 top-0 z-40 text-foreground transition-[background-color,transform,padding] duration-500",
         scrolled ? "bg-background/80 py-3 backdrop-blur-md" : "py-5",
         hidden && !menuOpen && "-translate-y-full",
       )}
@@ -82,7 +82,7 @@ export function Header() {
             <Dialog.Trigger asChild>
               <button
                 type="button"
-                className="group flex h-10 cursor-pointer items-center gap-3 border border-input px-4 text-sm transition-colors hover:border-primary"
+                className="group flex h-10 cursor-pointer items-center gap-3 rounded-full border border-input px-4 text-sm transition-colors hover:border-primary"
               >
                 Menu
                 <span aria-hidden="true" className="grid gap-[5px]">
@@ -94,7 +94,7 @@ export function Header() {
             <Dialog.Portal>
               <Dialog.Content
                 aria-describedby={undefined}
-                className="fixed inset-0 z-50 overflow-y-auto bg-surface-deep outline-hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=open]:duration-500"
+                className="fixed inset-0 z-50 overflow-y-auto bg-surface-deep text-foreground outline-hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-4 data-[state=open]:duration-500"
               >
                 <Dialog.Title className="sr-only">Menu</Dialog.Title>
                 <div className="mx-auto flex min-h-full max-w-[96rem] flex-col px-5 pb-8 pt-5 lg:px-10">
@@ -102,7 +102,7 @@ export function Header() {
                     <span onClick={() => setMenuOpen(false)}>
                       <Logo />
                     </span>
-                    <Dialog.Close className="flex h-10 cursor-pointer items-center gap-3 border border-input px-4 text-sm transition-colors hover:border-primary">
+                    <Dialog.Close className="flex h-10 cursor-pointer items-center gap-3 rounded-full border border-input px-4 text-sm transition-colors hover:border-primary">
                       Close <X className="size-4" />
                     </Dialog.Close>
                   </div>

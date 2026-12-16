@@ -8,6 +8,7 @@ import { Lightbox, type LightboxImage } from "@/components/site/Lightbox";
 import { WhatsAppIcon } from "@/components/site/icons";
 import { ProjectCard, StatusBadge } from "@/components/site/ProjectIndex";
 import { Reveal } from "@/components/site/Reveal";
+import { SiteBreadcrumbs } from "@/components/site/SiteBreadcrumbs";
 import { getProject, PROJECTS } from "@/lib/projects";
 import { mapsLink, projectWhatsappMessage, SITE, whatsappLink } from "@/lib/site";
 
@@ -85,6 +86,7 @@ function ProjectPage() {
         />
         <div className="scrim absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[96rem] px-5 pb-10 pt-40 lg:px-10 lg:pb-14">
+          <SiteBreadcrumbs className="mb-6" />
           <Link to="/projects" className="link-line inline-flex items-center gap-2 pb-1 text-sm text-foreground/80">
             <ArrowLeft className="size-4" /> All projects
           </Link>

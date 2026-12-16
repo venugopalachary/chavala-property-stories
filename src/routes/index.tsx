@@ -52,133 +52,74 @@ function Index() {
   );
 }
 
-/**
- * Two scenes on one pinned screen: the night street settles as you scroll, then a window opens
- * onto the Hedgewoods club house with the current project's details.
- */
+/** A quiet introduction followed by a scroll-led, full-scale property reveal. */
 function Hero() {
   const enquiry = useEnquiry();
-  const [scene, setScene] = useState<1 | 2>(1);
-  const ref = useScrollProgress<HTMLElement>("pin", (p) => setScene(p > 0.55 ? 2 : 1));
+  const ref = useScrollProgress<HTMLElement>("pin");
   const featured = PROJECTS[0];
   if (!featured) return null;
 
   return (
-    <section ref={ref} className="relative h-[230svh]">
-      <div data-dark-top="" className="on-dark sticky top-0 isolate h-svh overflow-hidden bg-surface-deep">
-        <img
-          src={HERO_IMAGE}
-          alt="Chavala Hedgewoods villas lit up at dusk"
-          fetchPriority="high"
-          width={1600}
-          height={900}
-          className="absolute inset-0 -z-30 size-full object-cover will-change-transform"
-          style={{ transform: "scale(calc(1.24 - 0.24 * min(1, var(--p) * 1.8)))" }}
-        />
-        <img
-          src={HERO_IMAGE_SECOND}
-          alt="The Chavala Hedgewoods club house at dusk"
-          fetchPriority="low"
-          width={1600}
-          height={900}
-          className="absolute inset-0 -z-20 size-full object-cover"
-          style={{
-            clipPath:
-              "inset(calc((1 - clamp(0, (var(--p) - 0.36) * 3.2, 1)) * 50%) calc((1 - clamp(0, (var(--p) - 0.36) * 3.2, 1)) * 50%))",
-          }}
-        />
-        <div className="scrim absolute inset-0 -z-10" />
-
-        {/* Corner readouts */}
-        <p className="eyebrow absolute left-5 top-24 hidden text-foreground/70 sm:block lg:left-10 lg:top-28">
-          17°23′N 78°29′E — Hyderabad
+    <>
+      <section className="mx-auto max-w-5xl px-5 pb-12 pt-36 text-center lg:pb-16 lg:pt-44">
+        <p className="eyebrow text-primary">Chavala Ventures · Hyderabad · Since 1984</p>
+        <h1 className="mx-auto mt-5 max-w-[15ch] text-[clamp(2.8rem,6.5vw,6rem)] leading-[1.02] tracking-[-0.055em]">
+          The perfect home is no longer a fantasy.
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-xl">
+          Villas, homes and workspaces. Built with care, across three generations.
         </p>
-        <p className="eyebrow absolute right-5 top-24 hidden text-right text-foreground/70 sm:block lg:right-10 lg:top-28">
-          Est. 1984
-          <br />
-          Three generations
-        </p>
-
-        {/* Scene 1 */}
-        <div
-          inert={scene !== 1}
-          className="absolute inset-x-0 bottom-0 mx-auto max-w-[96rem] px-5 pb-24 lg:px-10 lg:pb-14"
-          style={{
-            opacity: "clamp(0, calc(1 - var(--p) * 3.4), 1)",
-            transform: "translate3d(0, calc(var(--p) * -140px), 0)",
-          }}
-        >
-          <h1 className="max-w-[18ch] text-[3.6rem] leading-[0.9] sm:text-[5.5rem] lg:text-[8.2rem]">
-            The perfect home is no longer a <em>fantasy</em>
-          </h1>
-          <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,26rem)_auto] lg:items-end lg:justify-between">
-            <p className="text-foreground/80">
-              Explore our projects so far, each built with the utmost care and expertise. Villas,
-              homes and workspaces across Hyderabad by three generations of the Chavala family.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link to="/projects">
-                  Explore projects <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="whatsapp">
-                <a href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon /> Chat on WhatsApp
-                </a>
-              </Button>
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg">
+            <Link to="/projects">Explore projects <ArrowRight /></Link>
+          </Button>
+          <Button size="lg" variant="outline" onClick={() => enquiry.open(featured.name)}>
+            Book a site visit <ArrowUpRight />
+          </Button>
         </div>
+      </section>
 
-        {/* Scene 2 */}
-        <div
-          inert={scene !== 2}
-          className="absolute inset-x-0 bottom-0 mx-auto max-w-[96rem] px-5 pb-24 lg:px-10 lg:pb-14"
-          style={{
-            opacity: "clamp(0, calc((var(--p) - 0.62) * 5), 1)",
-            transform: "translate3d(0, calc((1 - clamp(0, (var(--p) - 0.62) * 5, 1)) * 60px), 0)",
-          }}
-        >
-          <p className="eyebrow flex items-center gap-2 text-foreground/85">
-            <span className="size-1.5 animate-pulse rounded-full bg-brand" /> Now building · Kompally
-          </p>
-          <h2 className="mt-4 text-[3.6rem] leading-[0.9] sm:text-[5.5rem] lg:text-[8.2rem]">
-            {featured.name}
-          </h2>
-          <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,26rem)_auto] lg:items-end lg:justify-between">
+      <section ref={ref} aria-label="Featured property" className="relative h-[160svh] px-3 sm:px-5 lg:px-8">
+        <div className="on-dark sticky top-3 isolate h-[min(80svh,56rem)] min-h-[32rem] overflow-hidden rounded-[1.25rem] bg-surface-deep lg:top-5 lg:h-[min(85svh,56rem)] lg:rounded-[1.75rem]">
+          <img
+            src={HERO_IMAGE}
+            alt="Chavala Hedgewoods villas lit up at dusk"
+            fetchPriority="high"
+            width={1600}
+            height={900}
+            className="absolute inset-0 -z-30 size-full object-cover"
+            style={{ transform: "scale(calc(1.12 - 0.12 * var(--p)))" }}
+          />
+          <img
+            src={HERO_IMAGE_SECOND}
+            alt="The Chavala Hedgewoods club house at dusk"
+            fetchPriority="low"
+            width={1600}
+            height={900}
+            className="absolute inset-0 -z-20 size-full object-cover"
+            style={{ opacity: "clamp(0, (var(--p) - 0.35) * 2.5, 1)" }}
+          />
+          <div className="scrim absolute inset-0 -z-10" />
+          <div className="absolute inset-x-0 bottom-0 grid gap-6 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-14">
             <div>
-              <p className="text-foreground/80">{featured.summary}</p>
-              <p className="eyebrow mt-3">TS RERA No. {featured.rera}</p>
+              <p className="eyebrow text-foreground/85">Now building · Kompally</p>
+              <h2 className="mt-3 max-w-[14ch] text-[clamp(2.7rem,5.5vw,5.5rem)] leading-[1.02]">{featured.name}</h2>
+              <p className="mt-4 max-w-md text-base text-foreground/85">{featured.summary}</p>
+              <p className="mt-4 text-xs text-foreground/70">TS RERA No. {featured.rera}</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" onClick={() => enquiry.open(featured.name)}>
-                Book a site visit
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <Link to="/projects/$slug" params={{ slug: featured.slug }}>Discover the villas <ArrowUpRight /></Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="bg-background/40 backdrop-blur-sm">
-                <Link to="/projects/$slug" params={{ slug: featured.slug }}>
-                  View the villas <ArrowUpRight />
-                </Link>
-              </Button>
+              <a href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground/40 px-5 text-sm text-foreground transition-colors hover:bg-foreground/10">
+                <WhatsAppIcon className="size-4" /> Chat on WhatsApp
+              </a>
             </div>
           </div>
+          <p aria-hidden="true" className="eyebrow absolute left-6 top-6 text-foreground/80 sm:left-10 sm:top-10">A closer look. Scroll to explore.</p>
         </div>
-
-        {/* Scroll cue */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-24 right-5 hidden flex-col items-center gap-3 lg:bottom-auto lg:right-10 lg:top-1/2 lg:flex"
-        >
-          <span className="eyebrow [writing-mode:vertical-rl]">Scroll</span>
-          <span className="relative block h-24 w-px bg-foreground/20">
-            <span
-              className="absolute inset-0 origin-top bg-primary"
-              style={{ transform: "scaleY(var(--p))" }}
-            />
-          </span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 

@@ -21,7 +21,7 @@ export function EditionSwitch({ compact = false, className }: { compact?: boolea
         aria-label={`Switch to ${next} edition`}
         title={`Switch to ${next} edition`}
         className={cn(
-          "flex size-10 shrink-0 cursor-pointer items-center justify-center border border-input transition-colors hover:border-primary",
+          "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input transition-colors hover:border-primary",
           className,
         )}
       >
@@ -31,7 +31,7 @@ export function EditionSwitch({ compact = false, className }: { compact?: boolea
   }
 
   return (
-    <div role="radiogroup" aria-label="Edition" className={cn("inline-flex border border-input", className)}>
+    <div role="radiogroup" aria-label="Edition" className={cn("inline-flex overflow-hidden rounded-full border border-input", className)}>
       {OPTIONS.map(({ value, label, Icon }) => (
         <button
           key={value}
