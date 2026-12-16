@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { Navigation, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { WhatsAppIcon } from "@/components/site/icons";
@@ -56,7 +56,7 @@ function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Get in touch" title={<>We are always at your <em className="text-primary">service</em>.</>}>
+      <PageHero eyebrow="Get in touch" title={<>We are always at your <em>service</em>.</>}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" variant="whatsapp">
             <a href={whatsappLink(GENERAL_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer">
@@ -71,39 +71,50 @@ function ContactPage() {
         </div>
       </PageHero>
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-8 lg:py-24">
+      <section className="mx-auto grid max-w-[96rem] gap-14 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-24 lg:px-10 lg:py-28">
         <div>
           <p className="eyebrow">Head office</p>
-          <ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border">
-            <li className="bg-background p-5">
-              <a href={mapsLink(SITE.mapQuery)} target="_blank" rel="noopener noreferrer" className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 hover:text-primary">
-                <MapPin className="mt-0.5 size-5 text-primary" />
-                <span>{SITE.address}</span>
-              </a>
-            </li>
-            <li className="bg-background p-5">
-              <a href={SITE.officePhoneHref} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 hover:text-primary">
-                <Phone className="size-5 text-primary" /> <span>Office: {SITE.officePhone}</span>
-              </a>
-            </li>
-            <li className="bg-background p-5">
-              <a href={SITE.phoneHref} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 hover:text-primary">
-                <Phone className="size-5 text-primary" /> <span>Sales: {SITE.whatsappDisplay}</span>
-              </a>
-            </li>
-            <li className="bg-background p-5">
-              <a href={`mailto:${SITE.email}`} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 break-all hover:text-primary">
-                <Mail className="size-5 text-primary" /> <span>{SITE.email}</span>
-              </a>
-            </li>
-          </ul>
+          <dl className="mt-6 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <dt className="eyebrow">Sales & WhatsApp</dt>
+              <dd className="mt-2">
+                <a href={SITE.phoneHref} className="display text-5xl hover:text-primary sm:text-6xl">
+                  {SITE.whatsappDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Office</dt>
+              <dd className="mt-2">
+                <a href={SITE.officePhoneHref} className="display text-3xl hover:text-primary">
+                  {SITE.officePhone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Email</dt>
+              <dd className="mt-3">
+                <a href={`mailto:${SITE.email}`} className="link-line break-all pb-1 hover:text-primary">
+                  {SITE.email}
+                </a>
+              </dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="eyebrow">Address</dt>
+              <dd className="mt-3 max-w-md leading-relaxed text-foreground/85">
+                <a href={mapsLink(SITE.mapQuery)} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                  {SITE.address}
+                </a>
+              </dd>
+            </div>
+          </dl>
 
-          <div className="mt-6 overflow-hidden rounded-lg border border-border">
+          <div className="mt-10 overflow-hidden">
             <iframe
               title="Chavala Ventures head office on the map"
               src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
               loading="lazy"
-              className="aspect-[4/3] w-full grayscale"
+              className="aspect-[4/3] w-full grayscale invert-[0.9] contrast-[0.9]"
             />
           </div>
           <Button asChild variant="outline" className="mt-4">
@@ -114,7 +125,7 @@ function ContactPage() {
         </div>
 
         <div>
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" role="tablist" aria-label="Who are you?">
+          <div className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Who are you?">
             {AUDIENCES.map((a, i) => (
               <button
                 key={a.key}
@@ -123,10 +134,10 @@ function ContactPage() {
                 aria-selected={tab === i}
                 onClick={() => setTab(i)}
                 className={cn(
-                  "shrink-0 rounded-full border px-4 py-2.5 text-sm transition-colors",
+                  "shrink-0 cursor-pointer border-b pb-2 text-sm transition-colors",
                   tab === i
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground",
+                    ? "border-primary text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
                 {a.label}
@@ -134,10 +145,10 @@ function ContactPage() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-lg border border-border bg-card p-6 sm:p-8">
-            <h2 className="text-3xl sm:text-4xl">{audience.heading}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{audience.text}</p>
-            <div className="mt-7">
+          <div key={audience.key} className="mt-10 animate-in fade-in-0 duration-500">
+            <h2 className="text-4xl sm:text-6xl">{audience.heading}</h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">{audience.text}</p>
+            <div className="mt-10">
               <EnquiryForm key={audience.key} idPrefix={`contact-${audience.key}`} defaultInterest={audience.interest} />
             </div>
           </div>

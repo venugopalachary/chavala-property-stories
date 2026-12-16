@@ -4,17 +4,37 @@ export function PageHero({
   eyebrow,
   title,
   children,
+  image,
+  imageAlt = "",
 }: {
   eyebrow: string;
   title: ReactNode;
   children?: ReactNode;
+  /** Optional photo behind the title. */
+  image?: string;
+  imageAlt?: string;
 }) {
   return (
-    <section className="border-b border-border bg-surface-deep">
-      <div className="mx-auto max-w-7xl px-5 pb-14 pt-36 lg:px-8 lg:pb-20 lg:pt-48">
+    <section className="relative isolate overflow-hidden border-b border-border bg-surface-deep">
+      {image && (
+        <>
+          <img
+            src={image}
+            alt={imageAlt}
+            fetchPriority="high"
+            width={1600}
+            height={900}
+            className="animate-slow-zoom absolute inset-0 -z-20 size-full object-cover opacity-45"
+          />
+          <div className="scrim absolute inset-0 -z-10" />
+        </>
+      )}
+      <div className="mx-auto max-w-[96rem] px-5 pb-12 pt-40 lg:px-10 lg:pb-16 lg:pt-56">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-5 max-w-4xl text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">{title}</h1>
-        {children && <div className="mt-6 max-w-2xl text-muted-foreground">{children}</div>}
+        <h1 className="mt-5 max-w-5xl text-[3.4rem] leading-[0.94] sm:text-7xl lg:text-[7.5rem]">
+          {title}
+        </h1>
+        {children && <div className="mt-8 max-w-xl text-muted-foreground">{children}</div>}
       </div>
     </section>
   );

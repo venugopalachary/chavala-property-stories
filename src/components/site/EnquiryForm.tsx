@@ -4,9 +4,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { useLocation } from "@tanstack/react-router";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { enquirySchema, INTERESTS } from "@/lib/enquiry";
 import { projectWhatsappMessage, GENERAL_WHATSAPP_MESSAGE, whatsappLink } from "@/lib/site";
@@ -19,9 +16,21 @@ interface Props {
   project?: string;
   defaultInterest?: string;
   compact?: boolean;
+  /** Hide the "I am a" choices when the page already decides them (e.g. a job application). */
+  hideInterest?: boolean;
+  submitLabel?: string;
 }
 
-export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact = false }: Props) {
+const LABEL = "eyebrow block";
+
+export function EnquiryForm({
+  idPrefix,
+  project = "",
+  defaultInterest,
+  compact = false,
+  hideInterest = false,
+  submitLabel = "Request a call back",
+}: Props) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const send = useServerFn(submitEnquiry);
   const [interest, setInterest] = useState<string>(defaultInterest ?? INTERESTS[0]);
@@ -71,8 +80,8 @@ export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact =
   if (mutation.isSuccess && !failed) {
     return (
       <div className="flex flex-col items-start gap-4 py-6" role="status">
-        <CheckCircle2 className="size-10 text-primary" />
-        <h3 className="text-2xl">Thank you — we have your enquiry.</h3>
+        <CheckCircle2 className="size-10 text-primary" strokeWidth={1.25} />
+        <h3 className="text-4xl">Thank you — we have your enquiry.</h3>
         <p className="text-sm text-muted-foreground">
           Our team will get in touch with you on the number you shared. Prefer to chat right away?
         </p>
@@ -88,7 +97,8 @@ export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact =
   const field = (name: string) => `${idPrefix}-${name}`;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
+    <form onSubmit={onSubmit} noValidate className="grid gap-6">
+      {!hideInterest && (
       <div role="radiogroup" aria-label="I am a" className="flex flex-wrap gap-2">
         {INTERESTS.map((opt) => (
           <button
@@ -98,26 +108,28 @@ export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact =
             aria-checked={interest === opt}
             onClick={() => setInterest(opt)}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+              "cursor-pointer border px-3.5 py-2 text-xs font-medium transition-colors",
               interest === opt
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                : "border-input text-muted-foreground hover:border-foreground/60 hover:text-foreground",
             )}
           >
             {opt}
           </button>
         ))}
       </div>
+      )}
 
-      <div className={cn("grid gap-4", !compact && "sm:grid-cols-2")}>
-        <div className="grid gap-1.5">
-          <Label htmlFor={field("name")}>Name</Label>
-          <Input id={field("name")} name="name" autoComplete="name" aria-invalid={!!errors["name"]} />
-          {errors["name"] && <p className="text-xs text-destructive">{errors["name"]}</p>}
+      <div className={cn("grid gap-6", !compact && "sm:grid-cols-2")}>
+        <div>
+          <label className={LABEL} htmlFor={field("name")}>Name</label>
+          <input className="field-line" id={field("name")} name="name" autoComplete="name" aria-invalid={!!errors["name"]} />
+          {errors["name"] && <p className="mt-1.5 text-xs text-destructive">{errors["name"]}</p>}
         </div>
-        <div className="grid gap-1.5">
-          <Label htmlFor={field("phone")}>Phone</Label>
-          <Input
+        <div>
+          <label className={LABEL} htmlFor={field("phone")}>Phone</label>
+          <input
+            className="field-line"
             id={field("phone")}
             name="phone"
             type="tel"
@@ -126,29 +138,31 @@ export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact =
             placeholder="+91"
             aria-invalid={!!errors["phone"]}
           />
-          {errors["phone"] && <p className="text-xs text-destructive">{errors["phone"]}</p>}
+          {errors["phone"] && <p className="mt-1.5 text-xs text-destructive">{errors["phone"]}</p>}
         </div>
       </div>
 
-      <div className="grid gap-1.5">
-        <Label htmlFor={field("email")}>
+      <div>
+        <label className={LABEL} htmlFor={field("email")}>
           Email <span className="text-muted-foreground">(optional)</span>
-        </Label>
-        <Input
+        </label>
+        <input
+          className="field-line"
           id={field("email")}
           name="email"
           type="email"
           autoComplete="email"
           aria-invalid={!!errors["email"]}
         />
-        {errors["email"] && <p className="text-xs text-destructive">{errors["email"]}</p>}
+        {errors["email"] && <p className="mt-1.5 text-xs text-destructive">{errors["email"]}</p>}
       </div>
 
-      <div className="grid gap-1.5">
-        <Label htmlFor={field("message")}>
+      <div>
+        <label className={LABEL} htmlFor={field("message")}>
           Message <span className="text-muted-foreground">(optional)</span>
-        </Label>
-        <Textarea
+        </label>
+        <textarea
+          className="field-line resize-none"
           id={field("message")}
           name="message"
           rows={compact ? 2 : 3}
@@ -171,7 +185,7 @@ export function EnquiryForm({ idPrefix, project = "", defaultInterest, compact =
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button type="submit" size="lg" disabled={mutation.isPending} className="sm:flex-1">
           {mutation.isPending && <Loader2 className="animate-spin" />}
-          Request a call back
+          {submitLabel}
         </Button>
         <Button asChild variant="whatsapp" size="lg" className="sm:flex-1">
           <a href={waHref} target="_blank" rel="noopener noreferrer">

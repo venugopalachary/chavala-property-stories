@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
-import { ProjectCard } from "@/components/site/ProjectIndex";
-import { Reveal } from "@/components/site/Reveal";
-import { PROJECTS } from "@/lib/projects";
+import { ProjectIndex } from "@/components/site/ProjectIndex";
+import { HERO_IMAGE_SECOND, PROJECTS } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const FILTERS = ["All", "Ongoing", "Residential", "Commercial", "Hospitality"] as const;
@@ -30,21 +29,37 @@ export const Route = createFileRoute("/projects/")({
   component: ProjectsPage,
 });
 
+const matches = (f: Filter) => (p: (typeof PROJECTS)[number]) =>
+  f === "All" ? true : f === "Ongoing" ? p.status === "Ongoing" : p.category === f;
+
 function ProjectsPage() {
   const { show } = Route.useSearch();
   const active: Filter = FILTERS.find((f) => f === show) ?? "All";
-  const list = PROJECTS.filter((p) =>
-    active === "All" ? true : active === "Ongoing" ? p.status === "Ongoing" : p.category === active,
-  );
+  const list = PROJECTS.filter(matches(active));
 
   return (
     <>
-      <PageHero eyebrow="Projects" title={<>Each built with the utmost care and <em className="text-primary">expertise</em>.</>}>
-        <p>From our first apartments in Banjara Hills to urban villas in Kompally — explore what we have built, and what we are building now.</p>
+      <PageHero
+        eyebrow="Projects"
+        image={HERO_IMAGE_SECOND}
+        title={
+          <>
+            So many dreams came <em>true</em>.
+          </>
+        }
+      >
+        <p>
+          Explore our projects so far – each built with the utmost care and expertise, from our
+          first apartments in Banjara Hills to urban villas in Kompally.
+        </p>
       </PageHero>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-16">
-        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2" role="tablist" aria-label="Filter projects">
+      <section className="mx-auto max-w-[96rem] px-5 py-12 lg:px-10 lg:py-20">
+        <div
+          className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 pb-1 lg:mx-0 lg:px-0"
+          role="tablist"
+          aria-label="Filter projects"
+        >
           {FILTERS.map((f) => (
             <Link
               key={f}
@@ -54,30 +69,22 @@ function ProjectsPage() {
               role="tab"
               aria-selected={active === f}
               className={cn(
-                "shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors",
+                "display shrink-0 border-b pb-2 text-3xl transition-colors lg:text-4xl",
                 active === f
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-foreground/40 hover:text-foreground/80",
               )}
             >
               {f}
-              <span className="ml-2 text-xs opacity-70">
-                {
-                  PROJECTS.filter((p) =>
-                    f === "All" ? true : f === "Ongoing" ? p.status === "Ongoing" : p.category === f,
-                  ).length
-                }
-              </span>
+              <sup className="ml-1 font-sans text-[0.66rem] tracking-widest text-muted-foreground">
+                {String(PROJECTS.filter(matches(f)).length).padStart(2, "0")}
+              </sup>
             </Link>
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 3) * 80}>
-              <ProjectCard project={p} eager={i < 3} />
-            </Reveal>
-          ))}
+        <div key={active} className="mt-12 animate-in fade-in-0 slide-in-from-bottom-2 duration-700 lg:mt-16">
+          <ProjectIndex projects={list} />
         </div>
       </section>
     </>

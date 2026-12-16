@@ -16,6 +16,8 @@ import { EnquiryProvider } from "@/components/site/EnquiryDialog";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
+import { Intro } from "@/components/site/Intro";
+import { CursorLabel } from "@/components/site/CursorLabel";
 
 function NotFoundComponent() {
   return (
@@ -98,12 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Manrope:wght@400..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..600&display=swap",
       },
     ],
   }),
@@ -113,11 +115,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Runs before first paint so returning visitors (and reduced-motion users) never see the intro.
+const INTRO_GATE = `try{if(sessionStorage.getItem("cv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen"}catch(e){}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
       </head>
       <body>
         {children}
@@ -140,6 +146,9 @@ function RootComponent() {
         </main>
         <Footer />
         <FloatingActions />
+        <CursorLabel />
+        <Intro />
+        <div className="grain" aria-hidden="true" />
       </EnquiryProvider>
     </QueryClientProvider>
   );

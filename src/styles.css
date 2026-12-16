@@ -74,51 +74,57 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-surface-deep: var(--surface-deep);
-  --font-display: "Fraunces", "Times New Roman", serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
 }
 
 :root {
   color-scheme: dark;
-  --radius: 0.25rem;
-  --background: oklch(0.165 0.012 55);
-  --foreground: oklch(0.95 0.015 82);
-  --card: oklch(0.205 0.014 55);
-  --card-foreground: oklch(0.95 0.015 82);
-  --popover: oklch(0.205 0.014 55);
-  --popover-foreground: oklch(0.95 0.015 82);
-  --primary: oklch(0.7 0.165 48);
-  --primary-foreground: oklch(0.16 0.02 55);
-  --primary-glow: oklch(0.8 0.13 70);
-  --secondary: oklch(0.25 0.015 55);
-  --secondary-foreground: oklch(0.95 0.015 82);
-  --muted: oklch(0.235 0.014 55);
-  --muted-foreground: oklch(0.74 0.022 75);
-  --accent: oklch(0.27 0.018 55);
-  --accent-foreground: oklch(0.95 0.015 82);
-  --destructive: oklch(0.65 0.2 25);
+  --radius: 0.125rem;
+  --background: oklch(0.158 0.008 50);
+  --foreground: oklch(0.955 0.012 82);
+  --card: oklch(0.19 0.009 50);
+  --card-foreground: oklch(0.955 0.012 82);
+  --popover: oklch(0.19 0.009 50);
+  --popover-foreground: oklch(0.955 0.012 82);
+  /* Sand is the working accent; the logo's orange (--brand) is kept for the mark and small signals. */
+  --primary: oklch(0.79 0.052 68);
+  --primary-foreground: oklch(0.17 0.01 50);
+  --primary-glow: oklch(0.86 0.04 75);
+  --brand: oklch(0.7 0.17 45);
+  --secondary: oklch(0.23 0.01 50);
+  --secondary-foreground: oklch(0.955 0.012 82);
+  --muted: oklch(0.215 0.01 50);
+  --muted-foreground: oklch(0.72 0.016 72);
+  --accent: oklch(0.24 0.012 50);
+  --accent-foreground: oklch(0.955 0.012 82);
+  --destructive: oklch(0.68 0.19 25);
   --destructive-foreground: oklch(0.98 0 0);
   --whatsapp: oklch(0.72 0.19 150);
   --whatsapp-foreground: oklch(0.16 0.03 150);
-  --surface-deep: oklch(0.13 0.01 55);
-  --border: oklch(0.95 0.015 82 / 13%);
-  --input: oklch(0.95 0.015 82 / 20%);
-  --ring: oklch(0.7 0.165 48);
-  --chart-1: oklch(0.7 0.165 48);
-  --chart-2: oklch(0.8 0.13 70);
+  --surface-deep: oklch(0.118 0.006 50);
+  --border: oklch(0.955 0.012 82 / 12%);
+  --input: oklch(0.955 0.012 82 / 24%);
+  --ring: oklch(0.79 0.052 68);
+  --chart-1: oklch(0.79 0.052 68);
+  --chart-2: oklch(0.7 0.17 45);
   --chart-3: oklch(0.72 0.19 150);
-  --chart-4: oklch(0.6 0.05 55);
-  --chart-5: oklch(0.45 0.03 55);
-  --sidebar: oklch(0.205 0.014 55);
-  --sidebar-foreground: oklch(0.95 0.015 82);
-  --sidebar-primary: oklch(0.7 0.165 48);
-  --sidebar-primary-foreground: oklch(0.16 0.02 55);
-  --sidebar-accent: oklch(0.27 0.018 55);
-  --sidebar-accent-foreground: oklch(0.95 0.015 82);
-  --sidebar-border: oklch(0.95 0.015 82 / 13%);
-  --sidebar-ring: oklch(0.7 0.165 48);
-  --gradient-scrim: linear-gradient(to top, oklch(0.165 0.012 55) 0%, oklch(0.165 0.012 55 / 55%) 38%, oklch(0.165 0.012 55 / 25%) 70%, oklch(0.165 0.012 55 / 65%) 100%);
+  --chart-4: oklch(0.6 0.03 55);
+  --chart-5: oklch(0.45 0.02 55);
+  --sidebar: oklch(0.19 0.009 50);
+  --sidebar-foreground: oklch(0.955 0.012 82);
+  --sidebar-primary: oklch(0.79 0.052 68);
+  --sidebar-primary-foreground: oklch(0.17 0.01 50);
+  --sidebar-accent: oklch(0.24 0.012 50);
+  --sidebar-accent-foreground: oklch(0.955 0.012 82);
+  --sidebar-border: oklch(0.955 0.012 82 / 12%);
+  --sidebar-ring: oklch(0.79 0.052 68);
+  --gradient-scrim: linear-gradient(to top, oklch(0.118 0.006 50 / 92%) 0%, oklch(0.118 0.006 50 / 45%) 42%, oklch(0.118 0.006 50 / 20%) 68%, oklch(0.118 0.006 50 / 60%) 100%);
   --shadow-lift: 0 30px 60px -25px oklch(0 0 0 / 70%);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Scroll progress, written by useScrollProgress. */
+  --p: 0;
 }
 
 @layer base {
@@ -136,12 +142,23 @@
     font-family: var(--font-sans);
   }
 
+  body {
+    font-size: 0.9375rem;
+    text-rendering: optimizeLegibility;
+  }
+
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  em {
+    font-style: italic;
   }
 
   ::selection {
@@ -151,11 +168,75 @@
 }
 
 @utility eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-muted-foreground);
+}
+
+/* Tight display serif for names and big links outside headings. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* Film grain over the whole page: takes the digital edge off photos and flat colour. */
+@utility grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Underline that draws in from the left on hover. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Form field drawn as a single rule, like a line on a paper form. */
+@utility field-line {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-input);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.7rem 0;
+  font-size: 1rem;
+  color: var(--color-foreground);
+  outline: none;
+  transition: border-color 0.3s;
+  &::placeholder {
+    color: color-mix(in oklab, var(--color-muted-foreground) 70%, transparent);
+  }
+  &:focus {
+    border-bottom-color: var(--color-primary);
+  }
+  &[aria-invalid="true"] {
+    border-bottom-color: var(--color-destructive);
+  }
 }
 
 @utility scrim {
@@ -191,6 +272,20 @@
   animation: slow-zoom 9s ease-out both;
 }
 
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* First-visit intro: hidden before paint for returning visitors (see the script in __root.tsx). */
+html[data-intro="seen"] .intro {
+  display: none;
+}
+
 @keyframes pulse-ring {
   0% {
     box-shadow: 0 0 0 0 color-mix(in oklab, var(--whatsapp) 55%, transparent);
@@ -213,6 +308,9 @@
   .animate-slow-zoom,
   .animate-pulse-ring {
     animation: none;
+  }
+  .intro {
+    display: none;
   }
   html {
     scroll-behavior: auto;
