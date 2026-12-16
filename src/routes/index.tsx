@@ -278,7 +278,7 @@ function WhatWeDo() {
                     <div className="grid gap-6 pb-10 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,26rem)] lg:gap-0 lg:pb-14">
                       <span className="hidden lg:block" />
                       <div className="max-w-md lg:pr-10">
-                        <p className="display text-3xl italic text-primary">“{s.quote}”</p>
+                        <p className="display text-3xl text-primary">“{s.quote}”</p>
                         <p className="mt-4 leading-relaxed text-muted-foreground">{s.text}</p>
                         <Link
                           to="/services"

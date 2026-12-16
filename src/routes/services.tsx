@@ -64,7 +64,7 @@ function ServicesPage() {
                 <p className="display text-7xl text-primary lg:text-8xl">0{i + 1}</p>
                 <Reveal className="lg:pr-16">
                   <h2 className="text-5xl sm:text-6xl lg:text-7xl">{s.title}</h2>
-                  <p className="display mt-8 text-3xl italic text-primary">“{s.quote}”</p>
+                  <p className="display mt-8 text-3xl text-primary">“{s.quote}”</p>
                   <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">{s.text}</p>
                   <Button size="lg" className="mt-8" onClick={() => enquiry.open()}>
                     Talk to us about {s.title.split(" ")[0]?.toLowerCase()} work

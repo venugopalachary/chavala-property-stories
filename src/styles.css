@@ -75,8 +75,8 @@
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-surface-deep: var(--surface-deep);
   --color-brand: var(--brand);
-  --font-display: "Instrument Serif", "Times New Roman", serif;
-  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {
@@ -207,14 +207,14 @@ html:has([data-dark-top]) header[data-at-top="true"] {
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
     text-wrap: balance;
   }
 
   em {
-    font-style: italic;
+    font-style: normal;
   }
 
   ::selection {
@@ -233,12 +233,12 @@ html:has([data-dark-top]) header[data-at-top="true"] {
   color: var(--color-muted-foreground);
 }
 
-/* Tight display serif for names and big links outside headings. */
+/* Precise architectural sans for names and big links outside headings. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
 }
 
 /* Film grain over the whole page: takes the digital edge off photos and flat colour. */
