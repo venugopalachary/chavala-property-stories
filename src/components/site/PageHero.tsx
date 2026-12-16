@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export function PageHero({
   eyebrow,
@@ -15,7 +16,10 @@ export function PageHero({
   imageAlt?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-border bg-surface-deep">
+    <section
+      {...(image ? { "data-dark-top": "" } : {})}
+      className={cn("relative isolate overflow-hidden border-b border-border bg-surface-deep", image && "on-dark")}
+    >
       {image && (
         <>
           <img

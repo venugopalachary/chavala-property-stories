@@ -114,7 +114,7 @@ function ContactPage() {
               title="Chavala Ventures head office on the map"
               src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
               loading="lazy"
-              className="aspect-[4/3] w-full grayscale invert-[0.9] contrast-[0.9]"
+              className="aspect-[4/3] w-full grayscale dark:contrast-[0.9] dark:invert-[0.9]"
             />
           </div>
           <Button asChild variant="outline" className="mt-4">

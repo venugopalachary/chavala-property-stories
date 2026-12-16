@@ -73,7 +73,7 @@ export function Intro() {
 
   return (
     <div
-      className="intro fixed inset-0 z-[80] flex flex-col justify-between bg-surface-deep px-5 py-6 transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] lg:px-10 lg:py-9"
+      className="intro on-dark fixed inset-0 z-[80] flex flex-col justify-between bg-surface-deep px-5 py-6 transition-transform duration-[900ms] ease-[cubic-bezier(0.76,0,0.24,1)] lg:px-10 lg:py-9"
       style={{ transform: leaving ? "translateY(-100%)" : "none" }}
       aria-hidden="true"
     >

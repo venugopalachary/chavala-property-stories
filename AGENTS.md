@@ -34,5 +34,7 @@ use the editor.
 - Site content (projects, testimonials) lives in `src/lib/projects.ts` and contact details/WhatsApp helpers in `src/lib/site.ts`; pages read from there. Why: one place to update a number or project.
 - Every enquiry form uses `EnquiryForm` and the `submitEnquiry` server function, which stores the row in `enquiries` then calls `notifyOwner`. Why: no lead may depend on WhatsApp or email alone.
 - WhatsApp links are built with `whatsappLink()`; project pages prefill the project name. Why: consistent number and message.
-- Shared chrome (Header, Footer, FloatingActions, EnquiryProvider) is mounted in `src/routes/__root.tsx`. The site is dark-only; colours are tokens in `src/styles.css`.
+- Shared chrome (Header, Footer, FloatingActions, EnquiryProvider) is mounted in `src/routes/__root.tsx`. Colours are tokens in `src/styles.css`.
+- Two editions: `:root` holds the light tokens, `.dark` on `<html>` the black ones; `useEdition`/`EditionSwitch` flip the class and the head script in `__root.tsx` applies the saved choice before paint. Why: no flash and one source of truth.
+- Any section with text over a photo gets `on-dark` (dark tokens in both editions), plus `data-dark-top` when it is the first thing on the page so the floating header turns light over it. Why: text over photos must stay readable in the light edition.
 - Scroll animations use `Reveal`; nothing auto-advances on a timer.

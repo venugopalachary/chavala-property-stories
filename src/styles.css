@@ -9,7 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.dark *, .on-dark, .on-dark *));
 
 /*
  * Design system definition.
@@ -80,8 +80,65 @@
 }
 
 :root {
-  color-scheme: dark;
+  /* Light edition. The black edition and photo-backed sections override these below. */
+  color-scheme: light;
   --radius: 0.125rem;
+  --gradient-scrim: linear-gradient(to top, oklch(0.118 0.006 50 / 92%) 0%, oklch(0.118 0.006 50 / 45%) 42%, oklch(0.118 0.006 50 / 20%) 68%, oklch(0.118 0.006 50 / 60%) 100%);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Scroll progress, written by useScrollProgress. */
+  --p: 0;
+  --background: oklch(0.966 0.012 85);
+  --foreground: oklch(0.2 0.012 50);
+  --card: oklch(0.987 0.007 85);
+  --card-foreground: oklch(0.2 0.012 50);
+  --popover: oklch(0.987 0.007 85);
+  --popover-foreground: oklch(0.2 0.012 50);
+  /* Bronze reads on paper where the black edition's sand would wash out. */
+  --primary: oklch(0.47 0.075 60);
+  --primary-foreground: oklch(0.975 0.01 85);
+  --primary-glow: oklch(0.58 0.08 65);
+  --brand: oklch(0.66 0.18 45);
+  --secondary: oklch(0.925 0.014 82);
+  --secondary-foreground: oklch(0.2 0.012 50);
+  --muted: oklch(0.935 0.013 82);
+  --muted-foreground: oklch(0.43 0.02 60);
+  --accent: oklch(0.915 0.016 80);
+  --accent-foreground: oklch(0.2 0.012 50);
+  --destructive: oklch(0.52 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --whatsapp: oklch(0.72 0.19 150);
+  --whatsapp-foreground: oklch(0.16 0.03 150);
+  --surface-deep: oklch(0.935 0.015 82);
+  --border: oklch(0.2 0.012 50 / 14%);
+  --input: oklch(0.2 0.012 50 / 30%);
+  --ring: oklch(0.47 0.075 60);
+  --chart-1: oklch(0.47 0.075 60);
+  --chart-2: oklch(0.66 0.18 45);
+  --chart-3: oklch(0.6 0.17 150);
+  --chart-4: oklch(0.6 0.03 55);
+  --chart-5: oklch(0.75 0.02 55);
+  --sidebar: oklch(0.987 0.007 85);
+  --sidebar-foreground: oklch(0.2 0.012 50);
+  --sidebar-primary: oklch(0.47 0.075 60);
+  --sidebar-primary-foreground: oklch(0.975 0.01 85);
+  --sidebar-accent: oklch(0.915 0.016 80);
+  --sidebar-accent-foreground: oklch(0.2 0.012 50);
+  --sidebar-border: oklch(0.2 0.012 50 / 14%);
+  --sidebar-ring: oklch(0.47 0.075 60);
+  --shadow-lift: 0 30px 60px -30px oklch(0.2 0.012 50 / 35%);
+  --logo-on-light: block;
+  --logo-on-dark: none;
+}
+
+/*
+ * Black edition (.dark on <html>), plus anything that must stay dark in both editions:
+ * .on-dark for sections with text over photos, and the header while it floats over such a section.
+ */
+.dark,
+.on-dark,
+html:has([data-dark-top]) header[data-at-top="true"] {
+
+  color-scheme: dark;
   --background: oklch(0.158 0.008 50);
   --foreground: oklch(0.955 0.012 82);
   --card: oklch(0.19 0.009 50);
@@ -120,11 +177,10 @@
   --sidebar-accent-foreground: oklch(0.955 0.012 82);
   --sidebar-border: oklch(0.955 0.012 82 / 12%);
   --sidebar-ring: oklch(0.79 0.052 68);
-  --gradient-scrim: linear-gradient(to top, oklch(0.118 0.006 50 / 92%) 0%, oklch(0.118 0.006 50 / 45%) 42%, oklch(0.118 0.006 50 / 20%) 68%, oklch(0.118 0.006 50 / 60%) 100%);
   --shadow-lift: 0 30px 60px -25px oklch(0 0 0 / 70%);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Scroll progress, written by useScrollProgress. */
-  --p: 0;
+  --logo-on-light: none;
+  --logo-on-dark: block;
+  color: var(--foreground);
 }
 
 @layer base {
@@ -237,6 +293,15 @@
   &[aria-invalid="true"] {
     border-bottom-color: var(--color-destructive);
   }
+}
+
+/* The logo ships in two inks; the tokens above pick the one that reads on the surface behind it. */
+@utility logo-on-light {
+  display: var(--logo-on-light);
+}
+
+@utility logo-on-dark {
+  display: var(--logo-on-dark);
 }
 
 @utility scrim {

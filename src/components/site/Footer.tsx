@@ -3,6 +3,7 @@ import { GENERAL_WHATSAPP_MESSAGE, mapsLink, SITE, whatsappLink } from "@/lib/si
 import { PROJECTS } from "@/lib/projects";
 import { REPLAY_EVENT } from "./Intro";
 import { Logo } from "./Header";
+import { EditionSwitch } from "./EditionSwitch";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -16,7 +17,7 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-border bg-surface-deep pb-24 pt-16 lg:pb-10 lg:pt-24">
+    <footer className="on-dark overflow-hidden border-t border-border bg-surface-deep pb-24 pt-16 lg:pb-10 lg:pt-24">
       <div className="mx-auto max-w-[96rem] px-5 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr_1fr_1.2fr]">
           <div>
@@ -109,6 +110,10 @@ export function Footer() {
             2016 ("RERA"). Please contact our Sales Team for the latest updated sales and marketing
             information.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <p className="eyebrow">Edition</p>
+            <EditionSwitch />
+          </div>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted-foreground">
             <p>© {new Date().getFullYear()} Chavala Ventures Pvt. Ltd. All rights reserved.</p>
             <button

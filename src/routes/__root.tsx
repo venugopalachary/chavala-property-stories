@@ -115,12 +115,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-// Runs before first paint so returning visitors (and reduced-motion users) never see the intro.
-const INTRO_GATE = `try{if(sessionStorage.getItem("cv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen"}catch(e){}`;
+// Runs before first paint: applies the saved edition (black is the default), and makes sure returning visitors (and reduced-motion users) never see the intro.
+const INTRO_GATE = `try{if(localStorage.getItem("cv-edition")==="light")document.documentElement.classList.remove("dark")}catch(e){}try{if(sessionStorage.getItem("cv-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="seen"}catch(e){}`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />

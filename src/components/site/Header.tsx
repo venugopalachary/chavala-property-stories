@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import logo from "@/assets/chavala-logo-light.png.asset.json";
+import logoCream from "@/assets/chavala-logo-light.png.asset.json";
+import logoNavy from "@/assets/chavala-logo-dark.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { HERO_IMAGE, getProject, TESTIMONIALS } from "@/lib/projects";
 import { FOUNDER, INFRA_WORKS } from "@/lib/company";
 import { GENERAL_WHATSAPP_MESSAGE, SITE, whatsappLink } from "@/lib/site";
 import { useEnquiry } from "./EnquiryDialog";
+import { EditionSwitch } from "./EditionSwitch";
 import { WhatsAppIcon } from "./icons";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +26,8 @@ const NAV = [
 export function Logo({ className }: { className?: string }) {
   return (
     <Link to="/" className={cn("block shrink-0", className)} aria-label="Chavala Ventures home">
-      <img src={logo.url} alt="Chavala Ventures" width={1000} height={320} className="h-9 w-auto lg:h-10" />
+      <img src={logoCream.url} alt="Chavala Ventures" width={1000} height={320} className="logo-on-dark h-9 w-auto lg:h-10" />
+      <img src={logoNavy.url} alt="Chavala Ventures" width={1000} height={320} className="logo-on-light h-9 w-auto lg:h-10" />
     </Link>
   );
 }
@@ -52,6 +55,7 @@ export function Header() {
 
   return (
     <header
+      data-at-top={!scrolled}
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,transform,padding] duration-500",
         scrolled ? "bg-background/80 py-3 backdrop-blur-md" : "py-5",
@@ -71,6 +75,8 @@ export function Header() {
           <Button className="hidden sm:inline-flex" onClick={() => enquiry.open()}>
             Let's talk
           </Button>
+
+          <EditionSwitch compact />
 
           <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
             <Dialog.Trigger asChild>
@@ -142,6 +148,10 @@ export function Header() {
                             )}
                           />
                         ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-4">
+                        <p className="eyebrow">Edition</p>
+                        <EditionSwitch />
                       </div>
                       <div className="grid gap-6 sm:grid-cols-2">
                         <div>

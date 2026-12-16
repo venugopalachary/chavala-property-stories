@@ -46,7 +46,7 @@ export function ProjectCard({
           height={1200}
           className="size-full object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
         />
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between bg-linear-to-b from-surface-deep/70 to-transparent p-4">
+        <div className="on-dark absolute inset-x-0 top-0 flex items-start justify-between bg-linear-to-b from-surface-deep/70 to-transparent p-4">
           <StatusBadge status={project.status} />
           {index !== undefined && (
             <span className="text-[0.66rem] tabular-nums tracking-[0.2em] text-foreground/85">

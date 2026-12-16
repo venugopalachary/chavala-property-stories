@@ -65,7 +65,7 @@ function Hero() {
 
   return (
     <section ref={ref} className="relative h-[230svh]">
-      <div className="sticky top-0 isolate h-svh overflow-hidden bg-surface-deep">
+      <div data-dark-top="" className="on-dark sticky top-0 isolate h-svh overflow-hidden bg-surface-deep">
         <img
           src={HERO_IMAGE}
           alt="Chavala Hedgewoods villas lit up at dusk"

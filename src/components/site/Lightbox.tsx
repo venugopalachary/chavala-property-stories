@@ -34,10 +34,10 @@ export function Lightbox({
   return (
     <Dialog.Root open={index !== null} onOpenChange={(open) => !open && onIndex(null)}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[75] bg-surface-deep/95 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="on-dark fixed inset-0 z-[75] bg-surface-deep/95 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-0 z-[76] flex flex-col p-4 outline-hidden data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:p-8"
+          className="on-dark fixed inset-0 z-[76] flex flex-col p-4 outline-hidden data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:p-8"
         >
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title className="eyebrow font-sans">

@@ -74,7 +74,7 @@ function ProjectPage() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-surface-deep">
+      <section data-dark-top="" className="on-dark relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-surface-deep">
         <img
           src={project.image}
           alt={`${project.name}, ${project.area}`}
@@ -286,7 +286,7 @@ function ProjectPage() {
           to="/projects/$slug"
           params={{ slug: next.slug }}
           data-cursor="Next"
-          className="group relative isolate block overflow-hidden border-y border-border bg-surface-deep"
+          className="on-dark group relative isolate block overflow-hidden border-y border-border bg-surface-deep"
         >
           <img
             src={next.image}
