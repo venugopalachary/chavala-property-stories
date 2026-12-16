@@ -41,3 +41,4 @@ use the editor.
 
 - Inner page breadcrumbs use `SiteBreadcrumbs` and derive labels from the active route and project content. Why: one consistent, non-empty navigation trail.
 - Primary action fills use the logo-aligned brand token; text links use contrast-adjusted primary tokens in each edition. Why: brand consistency without sacrificing readability.
+- Footer stone lettering uses a bounded canvas reveal, suspends off-screen, and settles immediately for reduced motion. Why: architectural interaction without an always-running particle library.

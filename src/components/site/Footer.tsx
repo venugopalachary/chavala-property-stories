@@ -4,6 +4,7 @@ import { PROJECTS } from "@/lib/projects";
 import { REPLAY_EVENT } from "./Intro";
 import { Logo } from "./Header";
 import { EditionSwitch } from "./EditionSwitch";
+import { StoneWordmark } from "./StoneWordmark";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -93,12 +94,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p
-          aria-hidden="true"
-          className="display pointer-events-none mt-16 select-none whitespace-nowrap text-center text-[23vw] leading-[0.8] text-foreground/[0.06] lg:mt-20"
-        >
-          Chavala
-        </p>
+        <StoneWordmark />
 
         <div className="mt-10 border-t border-border pt-6">
           <p className="max-w-5xl text-[0.7rem] leading-relaxed text-muted-foreground">
